@@ -1,0 +1,110 @@
+:root {
+    --bubble-width: 11.75rem;
+    --edge-gap: 1.75rem;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #101b32;
+    color: #080808;
+    font-family: Arial, sans-serif;
+}
+
+.bubble-container {
+    position: relative;
+    width: 50%;
+    min-height: max(175vh, 60rem);
+    margin-inline: auto;
+    padding: var(--edge-gap) clamp(1rem, 3vw, 2rem);
+    border-inline: 1px solid #39465f;
+}
+
+.bubble {
+    position: relative;
+    width: min(var(--bubble-width), 100%);
+    padding: 2.25rem 1.125rem;
+    border-radius: 0.625rem;
+    background-color: #eee;
+    font-size: 1.4375rem;
+    font-weight: bold;
+    line-height: 1.12;
+}
+
+.fixed-corner {
+    position: fixed;
+    top: var(--edge-gap);
+    left: var(--edge-gap);
+    z-index: 2;
+}
+
+.centered {
+    margin-inline: auto;
+}
+
+.counter {
+    position: absolute;
+    top: 0.45rem;
+    right: 0.45rem;
+    display: grid;
+    place-items: center;
+    min-width: 1.375rem;
+    height: 1.375rem;
+    padding-inline: 0.2rem;
+    border-radius: 50%;
+    background-color: #a83b22;
+    color: #fff;
+    font-size: 0.8125rem;
+}
+
+.bottom-right {
+    position: absolute;
+    right: var(--edge-gap);
+    bottom: var(--edge-gap);
+}
+
+.sticky-top {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    margin-top: 1.125rem;
+}
+
+.shift-right {
+    margin-top: 1.125rem;
+    margin-left: min(50%, calc(100% - var(--bubble-width)));
+}
+
+@media (max-width: 48rem) {
+    :root {
+        --edge-gap: 0.75rem;
+    }
+
+    .bubble-container {
+        width: auto;
+        margin-left: calc(clamp(6.5rem, 24vw, 10rem) + 2 * var(--edge-gap));
+        margin-right: var(--edge-gap);
+        padding-inline: 0.75rem;
+    }
+
+    .bubble {
+        padding: 1.75rem 0.75rem;
+        font-size: 1.125rem;
+    }
+
+    .fixed-corner {
+        width: clamp(6.5rem, 24vw, 10rem);
+    }
+
+    .shift-right {
+        width: min(var(--bubble-width), calc(100% - 0.5rem));
+        margin-left: clamp(0.5rem, 100% - var(--bubble-width), 50%);
+    }
+
+    .bottom-right {
+        width: min(var(--bubble-width), calc(100% - 1.5rem));
+    }
+}
